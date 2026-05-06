@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pl">
+    
+<head>
+<style>
+
+</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator mnożenia</title>
+    <link rel="stylesheet" href="style.css"> 
+     
+    </style>
+
+</head>
+<body>
+    <div class="kalkulator">
+        <h2>Kalkulator</h2>
+        <h2>mnożenia</h2>
+        <p><a href="https://github.com/Kyrylo06/Kolokwiumin.git">Link do repozytorium</a>.</p>
+        <div class="grupa1">
+            <label>Liczba 1:</label>
+            <input type="number1" id="liczba1" placeholder="np. 1">
+        </div>
+        
+        <div class="grupa2">
+            <label>Liczba 2:</label>
+            <input type="number2" id="liczba2" placeholder="np. 2">
+        </div>
+        
+        <button id="obliczBtn">Oblicz</button>
+        
+        <div id="wynikBox">
+            <p>Wynik mnożenia: <span id="wartoscBmi">0</span></p>
+            <p id="kategoriaBmi"></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("obliczBtn").addEventListener("click", function() {
+            let pole1 = document.getElementById("liczba1").value;
+            let pole2 = document.getElementById("liczba2").value;
+            let wartoscBmiText = document.getElementById("wartoscBmi");
+            let kategoriaText = document.getElementById("kategoriaBmi");
+
+            if (pole1 === "" || pole2 === "") {
+                alert("Wpisz liczbe!");
+                return;
+            }
+
+            let wzrost1 = Number(pole1);
+            let wzrost2 = Number(pole2);
+
+            let result = wzrost2 *wzrost1;
+             
+
+            wartoscBmiText.innerText = result;
+
+            if (result < 18.5) {
+                kategoriaText.innerText = "Niedowaga";
+                kategoriaText.style.color = "blue";
+            } else if (result >= 18.5 && result <= 24.99) {
+                kategoriaText.innerText = "Waga prawidłowa";
+                kategoriaText.style.color = "green";
+            } else if (result >= 25 && result <= 29.99) {
+                kategoriaText.innerText = "Nadwaga";
+                kategoriaText.style.color = "orange";
+            } else {
+                kategoriaText.innerText = "Otyłość";
+                kategoriaText.style.color = "red";
+            }
+        });
+    </script>
+	
+</body>
+</html>    
